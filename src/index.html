@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>IUK-Player</title><link rel="stylesheet" href="style.css">
+<header><h1>IUK-Player</h1><select id="theme" title="Theme (T)"></select><select id="skin" title="Skin (K)"></select></header>
+<canvas id="scope" width="940" height="150"></canvas>
+<div class="row">Bar colour<select id="color" title="Bar colour (C)"></select></div>
+<div id="now">Open files or paste a YouTube link</div>
+<div class="row"><input id="seek" type="range" value="0" max="1000"><span id="time">0:00</span></div>
+<nav id="bar"></nav>
+<div class="row">Volume<input id="vol" type="range" max="1" step=".01" value=".8">Echo level<input id="wet" type="range" max=".8" step=".05" value=".35">Delay<input id="delay" type="range" min=".05" max="1" step=".05" value=".3">Fade seconds<input id="fsec" type="range" min=".5" max="8" step=".5" value="2"></div>
+<div class="row"><b>16-band equalizer</b><select id="preset" title="Preset (Q)"></select><button id="keep" class="wide">Save as My preset</button></div>
+<div id="eq"></div>
+<div class="row"><input id="yt" placeholder="YouTube video or playlist link, then Enter (L)"></div>
+<ol id="list"></ol>
+<script src="paint.js"></script>
+<script src="app.js"></script>

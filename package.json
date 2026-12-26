@@ -1,0 +1,94 @@
+{
+ "name": "iuk-player",
+ "productName": "IUK-Player",
+ "version": "1.0.0",
+ "description": "Music player with 16-band equalizer, analyser and playlists",
+ "main": "main.js",
+ "author": {
+  "name": "Iqbal Uddin Khan",
+  "email": "iqbalsound@yahoo.com",
+  "url": "https://github.com/iqbalsound"
+ },
+ "homepage": "https://github.com/iqbalsound/IUK-Player",
+ "scripts": {
+  "postinstall": "node scripts/get-ytdlp.js",
+  "start": "electron . --ozone-platform=x11",
+  "dist": "electron-builder --publish never",
+  "test": "node --test tests/*.test.js"
+ },
+ "devDependencies": {
+  "electron": "45.8.2",
+  "electron-builder": "26.18.0"
+ },
+ "build": {
+  "appId": "com.iuk.player",
+  "files": [
+   "main.js",
+   "preload.js",
+   "src/**",
+   "build/icon.png",
+   "playlist.js",
+   "LICENSE",
+   "THIRD_PARTY_NOTICES.md"
+  ],
+  "linux": {
+   "target": [
+    "deb",
+    "rpm"
+   ],
+   "category": "AudioVideo",
+   "icon": "build/icon.png",
+   "executableArgs": [
+    "--ozone-platform=x11"
+   ],
+   "extraResources": [
+    {
+     "from": "bin",
+     "to": "bin"
+    }
+   ],
+   "maintainer": "Iqbal Uddin Khan <iqbalsound@yahoo.com>",
+   "synopsis": "Music player",
+   "artifactName": "${productName}-${version}-${arch}.${ext}"
+  },
+  "win": {
+   "target": [
+    "msi"
+   ],
+   "icon": "build/icon.png"
+  },
+  "copyright": "Copyright © 2026 Iqbal Uddin Khan",
+  "deb": {
+   "depends": [
+    "libgtk-3-0",
+    "libnotify4",
+    "libnss3",
+    "libxss1",
+    "libxtst6",
+    "xdg-utils",
+    "libatspi2.0-0",
+    "libuuid1",
+    "libsecret-1-0",
+    "python3"
+   ]
+  },
+  "rpm": {
+   "depends": [
+    "gtk3",
+    "libnotify",
+    "nss",
+    "libXScrnSaver",
+    "(libXtst or libXtst6)",
+    "xdg-utils",
+    "at-spi2-core",
+    "(libuuid or libuuid1)",
+    "python3"
+   ]
+  },
+  "msi": {
+   "oneClick": false,
+   "artifactName": "${productName}-${version}-${arch}.${ext}"
+  }
+ },
+ "license": "MIT"
+}

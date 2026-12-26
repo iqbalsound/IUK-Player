@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>IUK-Player Analyser</title>
+<style>body{margin:0;background:#05070a;display:flex;flex-direction:column;height:100vh}canvas{flex:1;width:100%;min-height:0}
+nav{display:flex;gap:6px;padding:4px;-webkit-app-region:drag}button{-webkit-app-region:no-drag;background:#232b36;color:#fff;border:0;border-radius:6px;padding:4px 12px}</style>
+<nav><button data-a="prev">Previous</button><button data-a="play">Play / pause</button><button data-a="next">Next</button><button id="dock">Dock back</button><button id="hide">To tray</button><button onclick="iuk.win('quit')">Quit</button></nav>
+<canvas width="940" height="300"></canvas>
+<script src="paint.js"></script>
+<script>
+iuk.onFrame(f=>paint(document.querySelector('canvas'),f));
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>iuk.act(b.dataset.a));
+dock.onclick=()=>iuk.viz(null);hide.onclick=()=>window.close();
+onkeydown=e=>{e.preventDefault();iuk.key(e.key)};
+</script>
